@@ -24,3 +24,4 @@
 
 # 🐬 database
 - [ERD Diagram](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%5BBE%5D-ERD-Diagram)
+- [DDL](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/DDL)
