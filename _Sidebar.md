@@ -20,3 +20,7 @@
 
 # 🦄 API DOCS/API 스펙
 - [API DOCS](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/API-DOCS)
+
+
+# 🐬 database
+- [ERD Diagram](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%5BBE%5D-ERD-Diagram)
