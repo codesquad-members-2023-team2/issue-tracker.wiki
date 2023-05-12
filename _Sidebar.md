@@ -27,5 +27,5 @@
 - [ERD Diagram](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%5BBE%5D-ERD-Diagram)
 - [DDL](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/DDL)
 
-# Infra
+# ⛏ Infra
 - [프로젝트 인프라 개요](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9D%B8%ED%94%84%EB%9D%BC)
