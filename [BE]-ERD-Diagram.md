@@ -1,2 +1,2 @@
 
-<img width="702" alt="image" src="https://github.com/acceptor-gyu/gist-img-server/assets/71162390/2a3bb292-80d0-4b2a-96a4-f2b4d9df1578">
+<img width="696" alt="image" src="https://github.com/codesquad-members-2023-team2/issue-tracker/assets/71162390/d0aaa9e3-3145-40d0-80d9-264ef17cd3d8">
