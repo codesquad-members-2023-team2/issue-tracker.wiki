@@ -1,13 +1,10 @@
-# API RETURN 예시
+# Http Response Header 예시
 
 ```json
 {
    "status" : "Number",
    "message" : "String",
-   "servertime" : "String",
-   "data" : {
-	"Object"
-   }
+   "servertime" : "String"
 }
 ```
 
