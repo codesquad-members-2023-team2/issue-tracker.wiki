@@ -63,7 +63,7 @@ ENGINE = InnoDB;
 CREATE TABLE IF NOT EXISTS `issue_tracker`.`issue` (
   `id` BIGINT(15) NOT NULL AUTO_INCREMENT,
   `user_id` BIGINT(15) NOT NULL,
-  `milestone_id` INT NOT NULL,
+  `milestone_id` INT,
   `title` VARCHAR(64) NOT NULL,
   `content` VARCHAR(4096) NOT NULL,
   `opened` TINYINT(1) NOT NULL DEFAULT 1,
