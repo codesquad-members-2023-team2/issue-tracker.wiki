@@ -13,6 +13,7 @@
 ☀️ **2주차**
 - [230515(월)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230515(%EC%9B%94)-%EB%AA%A8%EB%8B%9D-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 - [230516(화)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230516(%ED%99%94)---%EB%AA%A8%EB%8B%9D-%EC%8A%A4%ED%81%AC%EB%9F%BC)
+- [230517(수)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230517(%EC%88%98)-%EB%AA%A8%EB%8B%9D-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 
 
 # 🎙️ 회의
