@@ -19,7 +19,7 @@
 
 ☀️ **3주차**
 
-- [230522(월)]()
+- [230522(월)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230522(%EC%9B%94)---%EB%AA%A8%EB%8B%9D-%EC%8A%A4%ED%81%AC%EB%9F%BC)
 
 # 🎙️ 회의
 
