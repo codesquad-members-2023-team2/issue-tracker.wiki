@@ -25,7 +25,7 @@
 
 (GET /issues?filter=조건A+조건B&search=이슈이름…)
 
-- ?filter=조건A+조건B+…+조건Z&search=검색조건&offset=페이지당보여지는이슈개수&pageNum=몇페이지인지
+- ?status=open/closed&assignee=유저id+유저id&label=레이블id&milestone=마일스톤id&writer=작성자id&pageNum=페이지번호
 - offset 디폴트를 설정하는 방향으로, iOS랑도 논의 : 10(가안)
 - 필수 조건 (pageNum)
     - ?offset=10&pageNum=1
