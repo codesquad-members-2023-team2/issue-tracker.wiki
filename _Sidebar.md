@@ -35,9 +35,12 @@
 
 ## 전체 회의
 
-1주차
 * [230511(목)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%5B%ED%9A%8C%EC%9D%98---%EC%A0%84%EC%B2%B4%5D-1%EC%A3%BC%EC%B0%A8-%EB%AA%A9%EC%9A%94%EC%9D%BC)
 * [230512(금)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%5B%ED%9A%8C%EC%9D%98-%EC%A0%84%EC%B2%B4%5D-1%EC%A3%BC%EC%B0%A8-%EA%B8%88%EC%9A%94%EC%9D%BC)
+
+## 그룹 회고
+
+* [230602(금)](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230602(%EA%B8%88)---%EB%A7%88%EB%AC%B4%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
 
 # 👨‍👦‍👦Use Case Diagram
 - [Use Case Diagram](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/Use-case-diagram)
