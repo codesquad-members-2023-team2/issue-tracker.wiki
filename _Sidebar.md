@@ -1,3 +1,7 @@
+# 기능 데모
+- [웹 기능 데모]()
+- [iOS 기능 데모]()
+
 # 📋 컨벤션
 
 - [모닝 스크럼 템플릿](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%EB%AA%A8%EB%8B%9D-%EC%8A%A4%ED%81%AC%EB%9F%BC-%ED%85%9C%ED%94%8C%EB%A6%BF)
