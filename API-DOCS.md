@@ -1,17 +1,54 @@
-# Http Response Header 예시
+# API RETURN 예시
+
+## HTTP Response Header
 
 ```json
 {
-   "status" : "Number",
-   "message" : "String",
-   "servertime" : "String"
+	"status" : "Number",
+	"message" : "String",
+	"servertime" : "String"
 }
 ```
 
-# 로그인 (login)
+## HTTP Response Body
 
-- 로그인 페이지 조회 (GET /login)
+```json
+{
+	"data" : "Object"
+}
+```
 
+# OAuth
+
+## FE/iOS
+
+- 깃헙으로 로그인 버튼 클릭
+- → code를 받으면 code와 함께 `/api/oauth/login?code={code}` 로 요청
+- →
+
+## OAuth 인증(연동) (GET /oauth)
+
+### Response
+
+```json
+{
+	"code" : "String"
+}
+```
+
+- code (아래 2개의 API의 query parameter에 활용)
+
+## OAuth로 로그인 (GET /api/oauth/login?code=)
+
+### Response
+
+```json
+{
+	"id" : "Number",
+	"loginId" : "String",
+	"profileUrl" : "String"
+}	
+```
 
 # issue
 
@@ -23,20 +60,19 @@
 
 ### query parameter (filter, page, search 등)
 
-(GET /issues?filter=조건A+조건B&search=이슈이름…)
+(GET /issues?`status`=조건A&`assignee`조건B&search=이슈이름…)
 
-- ?status=open/closed&assignee=유저id+유저id&label=레이블id&milestone=마일스톤id&writer=작성자id&pageNum=페이지번호
-- offset 디폴트를 설정하는 방향으로, iOS랑도 논의 : 10(가안)
-- 필수 조건 (pageNum)
-    - ?offset=10&pageNum=1
+- ?`status`=open/close&`assignee`=유저id,유저id&`label`=레이블id&`milestone`=마일스톤id&`writer`=작성자id&`pageNum`=페이지번호
+- pageNum이 없으면 1페이지에 보여지는 목록을 반환
+    - ?pageNum=1    // offset은 10으로 고정되었으므로 없어도 됨.
 - 필터 조건 추가
     - &filter=조건A+조건B..
-- 검색 조건이 추가 되면
+- 검색 조건이 추가
     - &search=이슈이름
 - 검색만 있으면
     - ?search=title
 
-### http status code
+### http status code Ex
 
 ```json
 // 정상
@@ -62,7 +98,7 @@
 
 ```json
 {
-	"issues" : [
+	"issues" : [{
 		"issueId" : "Number",
 		"title" : "String",
 		"content" : "String",
@@ -72,13 +108,13 @@
 		"createdAt" : "String",   // YYYY-MM-DD HH:mm:ss
 		"closedAt" : "String",   // YYYY-MM-DD HH:mm:ss
 		"milestoneName" : "String"
-		"labels" : {
+		"labelList" : [{
 			"labelId" : "Number",
 			"labelName" : "String",
 			"backgroundColor" : "String", //#000000
 			"fontColor" : "String" //#000000
-		}
-	],
+		}]
+	}],
 	"userList" : [{   // 담당자 필터, 작성자 필터에 같이 사용
 		"userId" : "Number",   // id
 		"userName" : "String",   // username
@@ -95,11 +131,10 @@
 		"milestoneId" : "Number",
 		"milestoneName" : "String",
 		"description" : "String"
-		"countAllMilestones" : "Number",
-		"countAllClosedMilestones" : "Number"
 	}],
 	"countAllLabels": "Number",
 	"countAllMilestones" : "Number",
+	"countAllClosedMilestones" : "Number",
 	"countOpenedIssues" : "Number",
 	"countClosedIssues" : "Number"
 }
@@ -128,7 +163,7 @@
 
 ---
 
-## 이슈 상세 조회 페이지에서 열기/닫기 (PATCH /issues/{issueId})
+## 이슈 상세 조회 페이지에서 열기/닫기 (PATCH /issues/{issueId}/status)
 
 ### 기능
 
@@ -158,8 +193,6 @@
 
 ```json
 {
-	"userId" : "String",   // 로그인 기능이 추가되면 세션으로 처리
-	"profileUrl" : "String",
 	"userList" : [{   // 담당자 필터, 작성자 필터에 같이 사용
 		"userId" : "Number",   // id
 		"userName" : "String",   // username
@@ -176,8 +209,7 @@
 		"countAllIssues" : "Number",
 		"countAllClosedIssues" : "Number",
 		"progress" : "Number" // (%)
-	}],
-		
+	}]
 }
 ```
 
@@ -196,14 +228,12 @@
 	"imgUrl" : "String",
 	"userId" : "Number",   // 작성자
 	"userList" : [{   // 담당자 목록
-		"userId" : "String"   // id
+		"userId" : "Number"   // id
 	}],
 	"labelList" : [{ //라벨 목록
 		"labelId" : "Number"
-	}],
-	"miletoneList" : [{
-		"milestoneId" : "Number"
-	}]
+	}], 
+	"milestoneId" : "Number"
 }
 ```
 
@@ -241,63 +271,109 @@
 	"isOpen" : "Boolean",
 	"createdAt" : "String",   // YYYY-MM-DD HH:mm:ss
 	"closedAt" : "String",   // YYYY-MM-DD HH:mm:ss
-	"milestone" : {
+	"attachedMilestone" : {
 		"milestoneId" : "Number",
 		"milestoneName" : "String",
-		"countAllMilestones" : "Number",
-		"countAllClosedMilestones" : "Number",
-		"progress" : "Number" //5(%)
+		"countAllIssues" : "Number",
+		"countAllClosedIssues" : "Number",
+		"progress" : "Number"   //5(%)
 	},
-	"labelList" : [{
+	"attachedLabelList" : [{
 		"labelId" : "Number",
 		"labelName" : "String",
-		"backgroundColor" : "String", //#000000
-		"fontColor" : "String" //#000000
-	],
-	"userList" : [{   // 담당자 리스트
+		"backgroundColor" : "String",   //#000000
+		"fontColor" : "String"   //#000000
+	}],
+	"attachedAssigneeList" : [{   // 담당자 리스트
 		"userId" : "Number",
 		"userName" : "String",   // username
 		"profileUrl" : "String"
 	}],
 	"commentList" : [{
 		"commentId" : "Number",
-		"userId" : "Number", //세션과 비교
+		"userId" : "Number",   //세션과 비교
 		"userName" : "String",
 		"profileUrl" : "String",
 		"content" : "String",
-		"createdAt" : "String", // YYYY-MM-DD HH:mm:ss
-		"updateAt" : "String", // YYYY-MM-DD HH:mm:ss
+		"createdAt" : "String",   // YYYY-MM-DD HH:mm:ss
+		"updateAt" : "String"   // YYYY-MM-DD HH:mm:ss
+	}],
+	"userList" : [{   // 담당자 필터, 작성자 필터에 같이 사용
+		"userId" : "Number",   // id
+		"userName" : "String",   // username
+		"profileUrl" : "String"
+	}],
+	"labelList" : [{
+		"labelId" : "Number",
+		"labelName" : "String",
+		"backgroundColor" : "String",
+		"fontColor" : "String",
+		"description" : "String"
+	}],
+	"milestoneList" : [{
+		"milestoneId" : "Number",
+		"milestoneName" : "String",
+		"description" : "String"
 	}]
 }
 ```
 
 ---
 
-## 상세 이슈 수정(편집) (PATCH /issues/{issueId}
+## 상세 이슈 제목 수정(편집) (PATCH /issues/{issueId}/title)
 
 ### 기능
 
-- 특정 이슈에 대한 정보를 수정(편집)할 수 있습니다.
-- 제목을 수정할 있다.
-- 내용을 수정할 수 있다.
-- 작성자는 수정 불가
+```jsx
+// 해당 이슈에 대해 수정할 정보
 
-### request body
+{
+	"title" : "String"
+}
+```
 
-```json
+## 상세 이슈 내용 수정 (PATCH /issues/{issueId}/content)
+
+### 기능
+
+```jsx
 // 해당 이슈에 대해 수정할 정보
 
 {
 	"title" : "String",
-	"content" : "String",
-	"imgUrl" : "String",
+}
+```
+
+## 상세 이슈 Assignee 수정 (PATCH /issues/{issueId}/assignees)
+
+```jsx
+// 해당 이슈에 대해 수정할 정보
+
+{
 	"userList" : [{   // 담당자 목록
 		"userId" : "Number"   // id
-	}],
+	}]
+}
+```
+
+## 상세 이슈 Milestone 수정 (PATCH /issues/{issueId}/milestones)
+
+```jsx
+// 해당 이슈에 대해 수정할 정보
+
+{
+	"milestoneId" : "Number"
+}
+```
+
+## 상세 이슈 Label 수정 (PATCH /issues/{issueId}/labels)
+
+```jsx
+
+{
 	"labelList" : [{ //라벨 목록
 		"labelId" : "Number"
-	}],
-	"milestoneId" : "Number"
+	}]
 }
 ```
 
@@ -325,7 +401,8 @@
 		"fontColor" : "String",
 		"description" : "String"
 	}],
-	"countAllLabels": "Number"
+	"countAllLabels": "Number",
+	"countAllMilestones" : "Number"
 }
 ```
 
@@ -341,9 +418,9 @@
 
 {
 	"labelName" : "String",
-	"description" : "String",
 	"backgroundColor" : "String",
 	"fontColor" : "String",
+	"description" : "String"
 }
 ```
 
@@ -465,15 +542,22 @@ empty
 
 ```json
 
-"miletoneList" : [{
+{
+	"miletoneList" : [{
 		"milestoneId" : "Number",
 		"milestoneName" : "String",
 		"description" : "String",
+		"isOpen" : "boolean",
 		"completedAt" : "String", //YYYY-MM-DD HH:mm:ss
 		"countAllIssues" : "Number",
 		"countAllClosedIssues" : "Number",
 		"progress" : "Number"
 	}],
+	"countOpenedMilestones" : "Number",
+	"countClosedMilestones" : "Number",
+	"countAllMilestones" : "Number",
+	"countAllLabels" : "Number"
+}
 ```
 
 ## milestone 생성 (POST /milestones)
@@ -487,9 +571,10 @@ empty
 ```json
 
 {
-		"milestoneName" : "String",
+		"name" : "String",
 		"description" : "String",
-		"completedAt" : "String", //YYYY-MM-DD HH:mm:ss
+		"completedAt" : "String", // YYYY-MM-DDTHH:mm:ss
+		"isOpen" : "Boolean"
 }
 ```
 
@@ -509,9 +594,10 @@ empty
 ```json
 
 {
-	"milestoneName" : "String",
+	"name" : "String",
 	"description" : "String",
 	"completedAt" : "String", //YYYY-MM-DD HH:mm:ss
+	"isOpen" : "Boolean"
 }
 ```
 
