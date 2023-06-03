@@ -1,6 +1,6 @@
-# 기능 데모
-- [웹 기능 데모]()
-- [iOS 기능 데모]()
+# 🦾 기능 데모
+- [웹 기능 데모](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%EC%9B%B9-%EA%B8%B0%EB%8A%A5-%EB%8D%B0%EB%AA%A8)
+- [iOS 기능 데모](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/iOS-%EA%B8%B0%EB%8A%A5-%EB%8D%B0%EB%AA%A8)
 
 # 📋 컨벤션
 
