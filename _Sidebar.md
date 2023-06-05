@@ -41,7 +41,7 @@
 
 # ⏺ 기술 회고
 
-* [회고](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/230602(%EA%B8%88)---%EB%A7%88%EB%AC%B4%EB%A6%AC-%ED%9A%8C%EA%B3%A0)
+* [회고](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/%ED%9A%8C%EA%B3%A0)
 
 # 👨‍👦‍👦Use Case Diagram
 - [Use Case Diagram](https://github.com/codesquad-members-2023-team2/issue-tracker/wiki/Use-case-diagram)
